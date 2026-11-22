@@ -1,13 +1,17 @@
+`timescale 1ns/1ps
+
 module control_unit_tb;
 
-    reg  [3:0] opcode;
-    wire       reg_write;
-    wire       mem_read;
-    wire       mem_write;
+    reg [3:0] opcode;
+
+    wire reg_write;
+    wire mem_read;
+    wire mem_write;
     wire [2:0] alu_op;
     wire [1:0] result_sel;
 
-    integer errors;
+    integer passed;
+    integer failed;
 
     control_unit dut (
         .opcode(opcode),
@@ -19,42 +23,44 @@ module control_unit_tb;
     );
 
     task check;
-        input [3:0] test_opcode;
-        input [7:0] expected;
-        reg   [7:0] actual;
+        input [3:0] op;
+        input exp_reg_write;
+        input exp_mem_read;
+        input exp_mem_write;
+        input [2:0] exp_alu_op;
+        input [1:0] exp_result_sel;
+
         begin
-            opcode = test_opcode;
-            #1;
+            opcode = op;
+            #10;
 
-            actual = {reg_write, mem_read, mem_write,
-                      alu_op, result_sel};
-
-            if (actual !== expected) begin
-                $display("FAIL opcode=%b expected=%b actual=%b",
-                         test_opcode, expected, actual);
-                errors = errors + 1;
+            if ({reg_write, mem_read, mem_write, alu_op, result_sel}
+                !== {exp_reg_write, exp_mem_read, exp_mem_write,
+                     exp_alu_op, exp_result_sel}) begin
+                $display("FAIL opcode=%b", op);
+                failed = failed + 1;
             end
             else begin
-                $display("PASS opcode=%b", test_opcode);
+                $display("PASS opcode=%b", op);
+                passed = passed + 1;
             end
         end
     endtask
 
     initial begin
-        errors = 0;
+        passed = 0;
+        failed = 0;
 
-        check(4'b0000, 8'b10000000); // ADD
-        check(4'b0001, 8'b10000100); // SUB
-        check(4'b0010, 8'b11000001); // LOAD
-        check(4'b0011, 8'b00100000); // STORE
-        check(4'b0100, 8'b10000010); // MOVI
-        check(4'b1111, 8'b00000000); // NOP
-        check(4'b0101, 8'b00000000); // opcode ??? ?????
+        check(4'b0000, 1'b1, 1'b0, 1'b0, 3'b000, 2'b00);
+        check(4'b0001, 1'b1, 1'b0, 1'b0, 3'b001, 2'b00);
+        check(4'b0010, 1'b1, 1'b1, 1'b0, 3'b000, 2'b01);
+        check(4'b0011, 1'b0, 1'b0, 1'b1, 3'b000, 2'b00);
+        check(4'b0100, 1'b1, 1'b0, 1'b0, 3'b000, 2'b10);
+        check(4'b1111, 1'b0, 1'b0, 1'b0, 3'b000, 2'b00);
+        check(4'b0101, 1'b0, 1'b0, 1'b0, 3'b000, 2'b00);
 
-        if (errors == 0)
-            $display("ALL TESTS PASSED");
-        else
-            $display("TESTS FAILED: %0d error(s)", errors);
+        $display("Passed: %0d", passed);
+        $display("Failed: %0d", failed);
 
         $finish;
     end
