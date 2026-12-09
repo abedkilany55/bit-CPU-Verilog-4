@@ -7,7 +7,7 @@ A 4-bit CPU designed and verified using Verilog. This project demonstrates digit
 CPU Architecture
 ![CPU RTL Architecture](cpu_architecture.png)
 * 4-bit Arithmetic Logic Unit (ALU)
-* ## ALU RTL Schematic
+
 
 * Control Unit
 * Register File
@@ -17,6 +17,7 @@ CPU Architecture
 * Memory-Mapped GPIO
 * Simple Bus and Address Decoder
 * CPU Top-Level Integration
+## ALU RTL Schematic
 
 ![ALU RTL Schematic](alu_schematic.png)
 
