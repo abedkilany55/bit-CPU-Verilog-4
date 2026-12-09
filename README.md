@@ -5,7 +5,7 @@ Project Overview
 A 4-bit CPU designed and verified using Verilog. This project demonstrates digital logic design, RTL development, computer architecture, functional verification, FPGA synthesis, and place and route.
 
 CPU Architecture
-
+![CPU RTL Architecture](cpu_architecture.png)
 * 4-bit Arithmetic Logic Unit (ALU)
 * Control Unit
 * Register File
