@@ -8,7 +8,7 @@ CPU Architecture
 ![CPU RTL Architecture](cpu_architecture.png)
 * 4-bit Arithmetic Logic Unit (ALU)
 * ## ALU RTL Schematic
-![ALU RTL Schematic](alu_schematic.png)
+
 * Control Unit
 * Register File
 * Program Counter
@@ -17,6 +17,8 @@ CPU Architecture
 * Memory-Mapped GPIO
 * Simple Bus and Address Decoder
 * CPU Top-Level Integration
+
+![ALU RTL Schematic](alu_schematic.png)
 
 Instruction Set
 
