@@ -75,7 +75,7 @@ Development Tools
 * ModelSim
 * Quartus Prime
 * Visual Studio Code
-* Git and GitHub
+
 
 Future Improvements
 
