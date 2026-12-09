@@ -37,7 +37,7 @@ always @(*) begin
             mem_write = 1'b1;
         end
         4'b0101: begin //AND
-            reg_write = 1'b1
+            reg_write = 1'b1;
             alu_op = 3'b010;
             result_sel = 2'b00;
         end
@@ -48,7 +48,7 @@ always @(*) begin
         end
         4'b0111: begin //XOR
             reg_write = 1'b1;
-            alu_op = 3'100;
+            alu_op = 3'b100;
             result_sel = 2'b00;
         end
         4'b1000:begin//NOT
