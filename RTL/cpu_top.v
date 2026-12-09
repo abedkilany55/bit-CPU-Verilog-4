@@ -100,7 +100,7 @@ alu alu_unit (
 data_memory dmem_unit (
     .clk(clk),
     .mem_read(ram_read),
-    .mem_write(ram_write),
+    .mem_write(ram_write && ! reset),
     .address(ram_address),
     .write_data(ram_write_data),
     .read_data(ram_read_data)
