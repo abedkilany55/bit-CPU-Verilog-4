@@ -36,6 +36,28 @@ always @(*) begin
         4'b0011: begin // STORE
             mem_write = 1'b1;
         end
+        4'b0101: begin //AND
+            reg_write = 1'b1
+            alu_op = 3'b010;
+            result_sel = 2'b00;
+        end
+        4'b0110: begin //OR
+            reg_write = 1'b1;
+            alu_op = 3'b011;
+            result_sel = 2'b00;
+        end
+        4'b0111: begin //XOR
+            reg_write = 1'b1;
+            alu_op = 3'100;
+            result_sel = 2'b00;
+        end
+        4'b1000:begin//NOT
+            reg_write = 1'b1;
+            alu_op = 3'b101;
+            result_sel = 2'b00;
+        end
+        
+            
 
         4'b0100: begin // MOVI
             reg_write = 1'b1;
