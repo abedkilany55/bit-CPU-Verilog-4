@@ -59,15 +59,16 @@ FPGA Implementation Results
 
 The design was synthesized and fitted using Quartus Prime Lite Edition 25.1, targeting a Cyclone V FPGA.
 
-Metric	Result
-Synthesis Status	Successful
-Synthesis Errors	0
-Synthesis Warnings	7
-Place & Route	Successful
-Logic Utilization	51 ALMs
-Total Registers	40
-Total Pins	34
-Block RAM Usage	0
+| Metric | Result |
+|---|---|
+| Synthesis Status | Successful |
+| Synthesis Errors | 0 |
+| Synthesis Warnings | 7 |
+| Place & Route | Successful |
+| Logic Utilization | 51 ALMs |
+| Total Registers | 40 |
+| Total Pins | 34 |
+| Block RAM Usage | 0 |
 
 Development Tools
 
