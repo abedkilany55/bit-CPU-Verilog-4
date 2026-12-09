@@ -13,7 +13,7 @@ module cpu_top (
 
 wire [3:0] pc;
 wire [11:0] instruction;
-    wire [1:0] gbio_address;
+    wire [1:0] gpio_address;
 wire [3:0] opcode;
 wire [1:0] rd;
 wire [1:0] rs1;
