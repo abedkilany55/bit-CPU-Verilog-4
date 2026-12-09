@@ -34,7 +34,7 @@ module alu_tb;
     3'b011: expected = a | b;
     3'b100: expected = a ^ b;
     3'b101: expected = ~a;
-    defaulte: expected = 4'b0000;
+    default: expected = 4'b0000;
 endcase
 
 #10;
