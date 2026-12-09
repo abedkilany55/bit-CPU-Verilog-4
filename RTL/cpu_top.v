@@ -1,15 +1,19 @@
 module cpu_top (
     input wire clk,
     input wire reset,
+    input wire [3:0] gpio_in,
+
     output wire [3:0] pc_out,
     output wire [11:0] instruction_out,
     output wire [3:0] alu_out,
-    output wire [3:0] gpio_out
+    output wire [3:0] gpio_out,
+    output wire [3:0] gpio_oe
+
 );
 
 wire [3:0] pc;
 wire [11:0] instruction;
-
+    wire [1:0] gbio_address;
 wire [3:0] opcode;
 wire [1:0] rd;
 wire [1:0] rs1;
@@ -113,20 +117,25 @@ simple_bus bus_unit (
     .cpu_read_data(mem_read_data),
     .ram_address(ram_address),
     .ram_write_data(ram_write_data),
+
+    .gpio_address(gpio_address),
     .gpio_write_data(gpio_write_data),
 
     .ram_read(ram_read),
     .ram_write(ram_write),
     .gpio_write_enable(gpio_write_enable)
 );
-
 gpio gpio_unit (
     .clk(clk),
     .reset(reset),
     .write_enable(gpio_write_enable),
+    .address(gpio_address),
     .write_data(gpio_write_data),
+    .gpio_in(gpio_in),
     .gpio_out(gpio_out),
+    .gpio_oe(gpio_oe),
     .read_data(gpio_read_data)
+
 );
 
 always @(*) begin
