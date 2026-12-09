@@ -4,7 +4,7 @@ module cpu_top (
     output wire [3:0] pc_out,
     output wire [11:0] instruction_out,
     output wire [3:0] alu_out,
-    output wire [3;0] gpio_out
+    output wire [3:0] gpio_out
 );
 
 wire [3:0] pc;
@@ -98,7 +98,7 @@ data_memory dmem_unit (
     .mem_read(ram_read),
     .mem_write(ram_write),
     .address(ram_address),
-    .write_data(ram_write_data1),
+    .write_data(ram_write_data),
     .read_data(ram_read_data)
 );
 simple_bus bus_unit (
