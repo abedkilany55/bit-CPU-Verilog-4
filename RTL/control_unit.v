@@ -4,7 +4,8 @@ module control_unit (
     output reg mem_read,
     output reg mem_write,
     output reg [2:0] alu_op,
-    output reg [1:0] result_sel
+    output reg [1:0] result_sel,
+    output reg jump
 );
 
 always @(*) begin
@@ -13,6 +14,7 @@ always @(*) begin
     mem_write = 1'b0;
     alu_op    = 3'b000;
     result_sel = 2'b00;
+    jump = 1'b0;
 
     case (opcode)
         4'b0000: begin // ADD
@@ -20,7 +22,11 @@ always @(*) begin
             alu_op = 3'b000;
             result_sel = 2'b00;
         end
-
+        
+  4'b1001: begin //jump
+      jump = 1'b1;
+  end
+        
         4'b0001: begin // SUB
             reg_write = 1'b1;
             alu_op = 3'b001;
