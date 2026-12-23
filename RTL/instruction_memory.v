@@ -53,8 +53,8 @@ initial begin
     // LOAD R2, GPIO Input
     rom[13] = 12'b0010_10_0110_00;
 
-    // NOP
-    rom[14] = 12'b1111_0000_0000;
+    // jump to address 2 
+    rom[14] = 12'b1001_0010_0000;
     rom[15] = 12'b1111_0000_0000;
 
 end
