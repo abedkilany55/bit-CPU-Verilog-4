@@ -8,7 +8,7 @@ module cpu_top (
     output wire [3:0] alu_out,
     output wire [3:0] gpio_out,
     output wire [3:0] gpio_oe
-
+    
 );
 
 wire [3:0] pc;
@@ -31,6 +31,8 @@ wire mem_read;
 wire mem_write;
 wire [2:0] alu_op;
 wire [1:0] result_sel;
+wire jump;
+    wire [3:0] jump_address;
 
 wire [3:0] alu_result;
 wire [3:0] mem_read_data;
@@ -54,13 +56,16 @@ assign rd        = instruction[7:6];
 assign rs1       = instruction[5:4];
 assign rs2       = instruction[3:2];
 assign immediate = instruction[5:2];
-
+    assign jump_address = instruction [7:4];
+    
 assign rf_read_addr1 =
     (opcode == 4'b0011) ? rd : rs1;
 
 program_counter pc_unit (
     .clk(clk),
     .reset(reset),
+    .pc(pc)
+    .jump(jump),
     .pc(pc)
 );
 
@@ -75,7 +80,8 @@ control_unit cu_unit (
     .mem_read(mem_read),
     .mem_write(mem_write),
     .alu_op(alu_op),
-    .result_sel(result_sel)
+    .result_sel(result_sel),
+    .jump(jump)
 );
 
 register_file rf_unit (
